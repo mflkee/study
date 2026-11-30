@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>One-Pager — прогноз оттока B2B — Макеев Г. Б.</title>
+<style>
+  @page { size: A4 portrait; margin: 9mm 9mm 8mm 9mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 8.9pt; line-height: 1.32;
+         color: #1b1b1b; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 1mm 0; letter-spacing: -0.2pt; }
+  .meta { font-size: 8.2pt; color: #555; margin: 0 0 3mm 0; padding-bottom: 2mm;
+          border-bottom: 1.6pt solid #222; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.4mm; }
+  .card { border: 0.4pt solid #d4d4d4; border-radius: 1.6mm; padding: 2mm 2.4mm; }
+  .card h2 { font-size: 9.6pt; margin: 0 0 1.2mm 0; color: #111; }
+  .card h2 span { color: #888; font-weight: 400; }
+  ul { margin: 0; padding-left: 3.4mm; }
+  li { margin: 0 0 0.7mm 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 0.8mm 0 0 0; }
+  td, th { border-top: 0.3pt solid #ddd; padding: 0.7mm 1mm; vertical-align: top; text-align: left; }
+  th { background: #f3f3f3; font-weight: 600; }
+  .full { grid-column: 1 / -1; }
+  .kpi b { color: #0b6b3a; }
+  .warn b { color: #a33; }
+  .foot { margin-top: 3.5mm; padding-top: 2mm; border-top: 0.8pt solid #222; font-size: 8.6pt; }
+  .tag { display: inline-block; background: #eef3ff; border: 0.3pt solid #c9d8f5;
+         border-radius: 1mm; padding: 0 1.2mm; font-size: 7.8pt; color: #234; }
+</style>
+</head>
+<body>
+
+<h1>One-Pager: прогнозирование оттока B2B-клиентов</h1>
+<div class="meta">
+  Дисциплина: Методы искусственного интеллекта I · Практика 6 «Системный анализ и выбор методов ИИ» ·
+  Кейс №3 · Макеев Г. Б., BHEBDPS-24-MII-5 · 30.11.2026
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>1. Бизнес-цель и метрика успеха</h2>
+    <p style="margin:0 0 1mm 0">Менеджеры узнают об уходе только после заявки на расторжение —
+    удержание постфактум дорого. Цель: предсказывать отток за 1–2 месяца до расторжения.</p>
+    <table class="kpi">
+      <tr><th>Метрика</th><th>Цель</th></tr>
+      <tr><td>Recall (уходящие)</td><td><b>≥ 0,60</b></td></tr>
+      <tr><td>Precision (уходящие)</td><td>≥ 0,50</td></tr>
+      <tr><td>ROC-AUC</td><td>≥ 0,80</td></tr>
+      <tr><td>Охват удержанием</td><td>10–15% базы / мес</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Целесообразность ИИ <span>— да</span></h2>
+    <ul>
+      <li><b>Правила не описывают</b> нелинейную комбинацию факторов (платежи + обращения + тариф).</li>
+      <li><b>Данные есть:</b> 3 года, метка известна → обучение с учителем.</li>
+      <li><b>Задача не генеративная:</b> нужна калиброванная вероятность, LLM лишняя.</li>
+      <li>Решение <b>рекомендательное</b>: объяснимость важнее «чёрного ящика».</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Анализ данных</h2>
+    <table>
+      <tr><th>Источники</th><td>биллинг, CRM, поддержка</td></tr>
+      <tr><th>Объём</th><td>3 года, десятки тысяч клиентов, 30–50 признаков</td></tr>
+      <tr><th>Дисбаланс</th><td class="warn"><b>~15% ушедших</b> (1:6)</td></tr>
+      <tr><th>Качество</th><td>пропуски в биллинге, выбросы, редкие тарифы</td></tr>
+      <tr><th>Разметка</th><td>есть (факт расторжения)</td></tr>
+      <tr><th>Право</th><td>152-ФЗ → обезличивание, <b>on-premise</b></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4. Метод: градиентный бустинг <span>CatBoost</span></h2>
+    <ul>
+      <li>Табличные данные + категории — «из коробки», без ручного one-hot.</li>
+      <li>Дисбаланс: <span class="tag">SMOTE</span> дал recall <b>0,527 → 0,660</b>, F1 0,592 → 0,613.</li>
+      <li>Интерпретируемость: <i>tenure</i>, тип контракта, платёж — можно объяснить менеджеру.</li>
+    </ul>
+    <table>
+      <tr><th>Альтернатива</th><th>Почему нет</th></tr>
+      <tr><td>LogisticRegression</td><td>AUC 0,842 против 0,846, F1 ниже</td></tr>
+      <tr><td>Deep Learning</td><td>данных мало, табличная задача</td></tr>
+      <tr><td>LLM</td><td>нет калиброванной вероятности</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>5. Платформа: on-premise</h2>
+    <ul>
+      <li><b>Безопасность:</b> 152-ФЗ и коммерческая тайна → без внешних облачных API.</li>
+      <li><b>Нагрузка:</b> ночной батч-скоринг всей базы + онлайн-скоринг из CRM.</li>
+      <li><b>Железо:</b> Yadro / Aquarius, 2×CPU, 128 ГБ RAM; GPU не нужен — CatBoost учится на CPU.</li>
+      <li><b>Надёжность:</b> резервный сервер, бэкап моделей, изолированный сегмент.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>6. Программный стек</h2>
+    <table>
+      <tr><th>ОС</th><td>Astra Linux SE</td></tr>
+      <tr><th>ML</th><td>Python 3.12, CatBoost, scikit-learn, pandas</td></tr>
+      <tr><th>БД</th><td>PostgreSQL (признаки, скоры)</td></tr>
+      <tr><th>Сервис</th><td>FastAPI + REST, Docker</td></tr>
+      <tr><th>Интеграция</th><td>1С через REST: скор в карточку клиента</td></tr>
+      <tr><th>Мониторинг</th><td>дрейф признаков и AUC, алерт, переобучение ежемесячно</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<div class="foot">
+  <b>Итог.</b> ИИ оправдан: есть данные, есть метка, правила не описывают нелинейные зависимости.
+  Выбор — CatBoost на on-premise с интеграцией в 1С и мониторингом дрейфа; Deep Learning и LLM
+  для этой задачи избыточны и дороже.
+</div>
+
+</body>
+</html>
