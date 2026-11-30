@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Практика 5 — Макеев Г. Б.</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 10.5pt;
+       line-height: 1.45; color: #1a1a1a; max-width: 100%; }
+h1, div.h1 { font-size: 19pt; font-weight: 700; margin: 0 0 2mm 0; line-height: 1.2;
+         color: #111; text-indent: 0; }
+h2, div.h2 { font-size: 13.5pt; font-weight: 700; margin: 7mm 0 2mm 0; padding-bottom: 1mm;
+         border-bottom: 1px solid #d8d8d8; color: #111; text-indent: 0; }
+h3, div.h3 { font-size: 11.5pt; font-weight: 700; margin: 5mm 0 1.5mm 0; color: #222;
+         text-indent: 0; }
+h4, div.h4 { font-size: 10.5pt; font-weight: 700; margin: 4mm 0 1mm 0; color: #333;
+         text-indent: 0; }
+p { margin: 0 0 2.2mm 0; text-align: justify; }
+ul, ol { margin: 0 0 2.5mm 0; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 9pt;
+       background: #f2f2f2; padding: 0.3mm 1mm; border-radius: 1.5mm; }
+pre { background: #f6f6f6; border: 1px solid #e2e2e2; border-radius: 2mm;
+      padding: 2.5mm 3mm; margin: 0 0 3mm 0; overflow: hidden; }
+pre code { background: none; font-size: 8.6pt; line-height: 1.35; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 4mm 0; font-size: 9.2pt; }
+th, td { border: 1px solid #cfcfcf; padding: 1.6mm 2mm; text-align: left;
+         vertical-align: top; }
+th { background: #efefef; font-weight: 600; }
+hr { border: none; border-top: 1px solid #dcdcdc; margin: 5mm 0; }
+.meta { color: #555; font-size: 9.5pt; margin: 0 0 6mm 0; padding-bottom: 2.5mm;
+        border-bottom: 2px solid #333; }
+img { max-width: 100%; height: auto; display: block; margin: 2mm auto; }
+blockquote { margin: 0 0 3mm 0; padding: 1mm 0 1mm 4mm; border-left: 3px solid #bbb;
+             color: #444; }
+</style></head>
+<body>
+<h1>Практика 5. Построение онтологии и экспертной системы</h1>
+<p><strong>Дисциплина:</strong> Методы искусственного интеллекта I
+<strong>Выполнил:</strong> Макеев Глеб Борисович, группа BHEBDPS-24-MII-5
+<strong>Дата:</strong> 30.11.2026
+<strong>Вариант:</strong> Б — граф знаний на Python (NetworkX) + функция логического вывода</p>
+<hr>
+<h2>1. Что требовалось</h2>
+<p>Построить онтологию предметной области «Диагностика серверов» и получить работающую
+экспертную систему:</p>
+<ol>
+<li>граф знаний с классами, свойствами и индивидами;</li>
+<li>функцию логического вывода (правила «если — то»);</li>
+<li>проверить на 2–3 сценариях.</li>
+</ol>
+<p>Задание со звёздочкой: добавить классы <code>Action</code> и <code>Specialist</code> и правило
+«если неисправность = Перегрев_CPU, то действие = Очистка_системы_охлаждения, специалист = Сисадмин».</p>
+<h2>2. Онтология</h2>
+<h3>2.1. Иерархия классов</h3>
+<table>
+<thead>
+<tr>
+<th>Класс</th>
+<th>Родитель</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Hardware</code></td>
+<td><code>Thing</code></td>
+<td>аппаратное обеспечение</td>
+</tr>
+<tr>
+<td><code>Server</code></td>
+<td><code>Hardware</code></td>
+<td>конкретный сервер</td>
+</tr>
+<tr>
+<td><code>Component</code></td>
+<td><code>Hardware</code></td>
+<td>компонент сервера</td>
+</tr>
+<tr>
+<td><code>CPU</code>, <code>RAM</code>, <code>PSU</code>, <code>Disk</code></td>
+<td><code>Component</code></td>
+<td>типы компонентов</td>
+</tr>
+<tr>
+<td><code>Diagnostic</code></td>
+<td><code>Thing</code></td>
+<td>результаты диагностики</td>
+</tr>
+<tr>
+<td><code>Symptom</code></td>
+<td><code>Diagnostic</code></td>
+<td>наблюдаемый симптом</td>
+</tr>
+<tr>
+<td><code>Fault</code></td>
+<td><code>Diagnostic</code></td>
+<td>неисправность</td>
+</tr>
+<tr>
+<td><code>Action</code></td>
+<td><code>Thing</code></td>
+<td>требуемое действие (звёздочка)</td>
+</tr>
+<tr>
+<td><code>Specialist</code></td>
+<td><code>Thing</code></td>
+<td>исполнитель (звёздочка)</td>
+</tr>
+</tbody>
+</table>
+<p>Принцип наследования: подкласс наследует свойства родителя, поэтому <code>CPU</code> — это и <code>Component</code>,
+и <code>Hardware</code>, и <code>Thing</code>.</p>
+<h3>2.2. Свойства</h3>
+<p><strong>Объектные (связи между индивидами):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Свойство</th>
+<th>Домен → диапазон</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hasComponent</code></td>
+<td><code>Server → Component</code></td>
+<td>сервер содержит компонент</td>
+</tr>
+<tr>
+<td><code>hasSymptom</code></td>
+<td><code>Server → Symptom</code></td>
+<td>у сервера наблюдается симптом</td>
+</tr>
+<tr>
+<td><code>indicatesFault</code></td>
+<td><code>Server → Fault</code></td>
+<td>симптом указывает на неисправность</td>
+</tr>
+<tr>
+<td><code>requiresAction</code></td>
+<td><code>Server → Action</code></td>
+<td>что нужно сделать</td>
+</tr>
+<tr>
+<td><code>requiresSpecialist</code></td>
+<td><code>Server → Specialist</code></td>
+<td>кто это делает</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Свойства данных:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Свойство</th>
+<th>Домен</th>
+<th>Тип</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td><code>Component</code> (CPU)</td>
+<td>целое, °C</td>
+</tr>
+<tr>
+<td><code>error_count</code></td>
+<td><code>Component</code> (RAM, Disk)</td>
+<td>целое, число ошибок</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3. Индивиды</h3>
+<table>
+<thead>
+<tr>
+<th>Индивид</th>
+<th>Класс</th>
+<th>Данные</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Server_Web-01</code></td>
+<td><code>Server</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>CPU_Intel_Xeon</code></td>
+<td><code>CPU</code></td>
+<td><code>temperature = 95</code></td>
+</tr>
+<tr>
+<td><code>RAM_DDR4_16GB</code></td>
+<td><code>RAM</code></td>
+<td><code>error_count = 2</code></td>
+</tr>
+<tr>
+<td><code>Disk_SSD_512</code></td>
+<td><code>Disk</code></td>
+<td><code>error_count = 1</code></td>
+</tr>
+<tr>
+<td><code>Server_DB-01</code></td>
+<td><code>Server</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RAM_ECC_64GB</code></td>
+<td><code>RAM</code></td>
+<td><code>error_count = 14</code></td>
+</tr>
+</tbody>
+</table>
+<h2>3. Правила вывода</h2>
+<p>Правила записаны как функции над графом и применяются итеративно — до неподвижной точки
+(пока появляются новые факты).</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Условие</th>
+<th>Заключение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R1</strong></td>
+<td><code>Server S hasComponent CPU C</code>, <code>C.temperature &gt; 85</code></td>
+<td><code>S hasSymptom Symptom_Перегрев_CPU</code>, <code>S indicatesFault Fault_Перегрев_CPU</code></td>
+</tr>
+<tr>
+<td><strong>R1b</strong></td>
+<td><code>70 &lt; C.temperature ≤ 85</code></td>
+<td><code>S hasSymptom Symptom_Повышенная_температура</code></td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td><code>S hasComponent RAM R</code>, <code>R.error_count &gt; 10</code></td>
+<td><code>S hasSymptom Symptom_Ошибки_памяти</code>, <code>S indicatesFault Fault_Неисправность_RAM</code></td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td><code>S hasComponent Disk D</code>, <code>D.error_count &gt; 5</code></td>
+<td><code>S hasSymptom Symptom_Ошибки_диска</code>, <code>S indicatesFault Fault_Износ_диска</code></td>
+</tr>
+<tr>
+<td><strong>R4</strong> ⭐</td>
+<td><code>S indicatesFault F</code>, где <code>F</code> — известная неисправность</td>
+<td><code>S requiresAction Action_…</code>, <code>S requiresSpecialist Specialist_Сисадмин</code></td>
+</tr>
+<tr>
+<td><strong>R5</strong> ⭐</td>
+<td>у <code>S</code> две и более неисправности</td>
+<td><code>S requiresAction Action_Вызов_инженера</code></td>
+</tr>
+</tbody>
+</table>
+<p>Соответствие «неисправность → действие» из R4:</p>
+<table>
+<thead>
+<tr>
+<th>Неисправность</th>
+<th>Действие</th>
+<th>Специалист</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Fault_Перегрев_CPU</code></td>
+<td><code>Action_Очистка_системы_охлаждения</code></td>
+<td><code>Сисадмин</code></td>
+</tr>
+<tr>
+<td><code>Fault_Неисправность_RAM</code></td>
+<td><code>Action_Замена_модуля_памяти</code></td>
+<td><code>Сисадмин</code></td>
+</tr>
+<tr>
+<td><code>Fault_Износ_диска</code></td>
+<td><code>Action_Замена_диска</code></td>
+<td><code>Сисадмин</code></td>
+</tr>
+</tbody>
+</table>
+<h2>4. Реализация</h2>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Что внутри</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ontology.py</code></td>
+<td>дерево классов, свойства, граф знаний (<code>KnowledgeGraph</code>), шесть правил, вывод до неподвижной точки</td>
+</tr>
+<tr>
+<td><code>scenarios.py</code></td>
+<td>четыре сценария, прогон вывода, визуализация графа</td>
+</tr>
+<tr>
+<td><code>tests/test_ontology.py</code></td>
+<td>11 тестов: цепочки вывода, отрицательный сценарий, граница 85 °C, идемпотентность</td>
+</tr>
+<tr>
+<td><code>outputs/</code></td>
+<td>PNG-визуализации и лог прогона</td>
+</tr>
+</tbody>
+</table>
+<p>Граф знаний хранится как набор троек <code>(субъект, свойство, объект)</code> плюс словарь типов
+и данных — это прямое соответствие RDF-модели «субъект — предикат — объект».</p>
+<h2>5. Сценарии</h2>
+<h3>S1. Перегрев CPU</h3>
+<p>Сервер <code>Web-01</code>: CPU 95 °C, RAM 2 ошибки, диск 1 ошибка.</p>
+<table>
+<thead>
+<tr>
+<th>Что выведено</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Симптом</td>
+<td><code>Symptom_Перегрев_CPU</code></td>
+</tr>
+<tr>
+<td>Неисправность</td>
+<td><code>Fault_Перегрев_CPU</code></td>
+</tr>
+<tr>
+<td>Действие</td>
+<td><code>Action_Очистка_системы_охлаждения</code></td>
+</tr>
+<tr>
+<td>Специалист</td>
+<td><code>Specialist_Сисадмин</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="S1: граф знаний и результат вывода" src="outputs/graph_s1.png"></p>
+<h3>S2. Ошибки памяти</h3>
+<p>Сервер <code>DB-01</code>: CPU 62 °C (норма), RAM 14 ошибок, диск 2 ошибки.</p>
+<table>
+<thead>
+<tr>
+<th>Что выведено</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Симптом</td>
+<td><code>Symptom_Ошибки_памяти</code></td>
+</tr>
+<tr>
+<td>Неисправность</td>
+<td><code>Fault_Неисправность_RAM</code></td>
+</tr>
+<tr>
+<td>Действие</td>
+<td><code>Action_Замена_модуля_памяти</code></td>
+</tr>
+<tr>
+<td>Специалист</td>
+<td><code>Specialist_Сисадмин</code></td>
+</tr>
+</tbody>
+</table>
+<p>Перегрева нет — правило R1 не сработало, как и должно быть при 62 °C.</p>
+<h3>S3. Норма (отрицательный сценарий)</h3>
+<p>Сервер <code>File-01</code>: CPU 55 °C, RAM 0 ошибок, диск 0 ошибок → <strong>ни одного факта не выведено</strong>.
+Это важная проверка: система не «придумывает» неисправность там, где её нет.</p>
+<h3>S4. Две неисправности (проверка R5)</h3>
+<p>Сервер <code>App-01</code>: CPU 91 °C и RAM 12 ошибок.</p>
+<table>
+<thead>
+<tr>
+<th>Что выведено</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Симптомы</td>
+<td><code>Symptom_Перегрев_CPU</code>, <code>Symptom_Ошибки_памяти</code></td>
+</tr>
+<tr>
+<td>Неисправности</td>
+<td><code>Fault_Перегрев_CPU</code>, <code>Fault_Неисправность_RAM</code></td>
+</tr>
+<tr>
+<td>Действия</td>
+<td><code>Очистка_системы_охлаждения</code>, <code>Замена_модуля_памяти</code>, <strong><code>Вызов_инженера</code></strong></td>
+</tr>
+<tr>
+<td>Специалист</td>
+<td><code>Сисадмин</code></td>
+</tr>
+</tbody>
+</table>
+<p>Эскалация (R5) сработала только при двух неисправностях — на сценариях S1 и S2 её нет.</p>
+<h2>6. Проверка</h2>
+<pre><code>$ .venv/bin/python -m pytest tests -q
+...........                                                              [100%]
+11 passed in 0.66s
+</code></pre>
+<p>Что покрыто тестами:</p>
+<ol>
+<li>цепочка S1 (симптом → неисправность → действие → специалист);</li>
+<li>цепочка S2 и отсутствие ложного перегрева;</li>
+<li>отрицательный сценарий S3;</li>
+<li>эскалация S4;</li>
+<li>граница правила: 84 и 85 °C — нет вывода, 86 и 95 °C — есть;</li>
+<li>предупреждающая зона 70–85 °C: только симптом, без неисправности;</li>
+<li>идемпотентность вывода (повторный прогон не добавляет фактов);</li>
+<li>сервер без компонентов не ломает систему.</li>
+</ol>
+<h2>7. Выводы</h2>
+<ol>
+<li><strong>Онтология отделяет знания от кода.</strong> Правила читаются как утверждения предметной области:
+   «если температура CPU выше 85 — это перегрев», а не как <code>if</code> внутри сервиса. Чтобы добавить
+   новый симптом, достаточно нового правила, остальной код не меняется.</li>
+<li><strong>Вывод до неподвижной точки важен.</strong> R5 (эскалация) срабатывает только после того, как R1/R2
+   добавили неисправности — то есть правила зависят друг от друга, и однопроходный вывод дал бы
+   неполный результат.</li>
+<li><strong>Объяснимость — главное преимущество символического подхода.</strong> Для каждого факта видно, какое
+   правило его вывело (журнал <code>kg.log</code>), и можно показать цепочку «95 °C → перегрев → чистка
+   охлаждения → сисадмин». Нейросеть такого объяснения не даёт.</li>
+<li><strong>Ограничение подхода:</strong> правила и пороги задаёт эксперт; система не обобщает на новые ситуации
+   сама. Именно поэтому в современных системах онтологии комбинируют с LLM — подход GraphRAG:
+   модель строит граф знаний из документов, а вывод идёт по графу, а не по «похожести» векторов.</li>
+</ol>
+<h3>Что можно расширить дальше</h3>
+<ul>
+<li>Заменить жёсткие пороги на нечёткие (температура «высокая»/«критическая»);</li>
+<li>добавить временной аспект: рост температуры за N минут важнее абсолютного значения;</li>
+<li>хранить онтологию в OWL/Turtle и выгружать её в Protégé для сравнения с вариантом А;</li>
+<li>подключить правила SWRL и Reasoner, чтобы проверить те же выводы формальным ризонером.</li>
+</ul>
+</body></html>
