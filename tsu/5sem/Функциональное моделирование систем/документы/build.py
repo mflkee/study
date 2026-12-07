@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает три DOCX (лабы 1-3) из документы/labN.md в документы/.
+"""Собирает пять DOCX (лабы 1-5) из документы/labN.md в документы/защита/.
 
 Диаграммы вставляются там, где стоят в тексте: ![подпись](img/file.png).
 Требует /tmp/opencode/mdvenv (markdown, python-docx).
@@ -26,6 +26,8 @@ LABS = [
     ("lab1.md", "Лабораторная 1. Прецеденты"),
     ("lab2.md", "Лабораторная 2. Модель предметной области"),
     ("lab3.md", "Лабораторная 3. Системные диаграммы последовательностей"),
+    ("lab4.md", "Лабораторная 4. Диаграммы коммуникаций"),
+    ("lab5.md", "Лабораторная 5. Диаграммы классов проектирования"),
 ]
 
 INLINE = re.compile(r"(</?(?:strong|b|em|i|code)>)", re.I)
@@ -229,6 +231,8 @@ IMG_WIDTH = {
     "lab1.md": 15.0,
     "lab2.md": 12.0,
     "lab3.md": 10.5,
+    "lab4.md": 16.5,
+    "lab5.md": 14.0,
 }
 
 
@@ -266,6 +270,10 @@ def fix_column_widths(doc, total_cm=17.0, number_col_cm=1.7):
         if header[0] in ("№", "ID") and count > 1:
             rest = (total_cm - number_col_cm) / (count - 1)
             widths = [number_col_cm] + [rest] * (count - 1)
+        elif header[0] in ("Класс", "Слой") and count > 1:
+            first_col_cm = 4.8 if count == 3 else 3.4
+            rest = (total_cm - first_col_cm) / (count - 1)
+            widths = [first_col_cm] + [rest] * (count - 1)
         else:
             weights = []
             body = rows[1:] if len(rows) > 1 else rows

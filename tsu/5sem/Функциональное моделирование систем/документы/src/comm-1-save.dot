@@ -1,0 +1,24 @@
+digraph comm_1_save {
+  graph [rankdir=TB, nodesep=0.7, ranksep=0.9, pad=0.3, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#F7FBFF", color="#4A6FA5",
+        fontname="DejaVu Sans", fontsize=14, margin="0.18,0.08"];
+  edge [color="#333333", fontname="DejaVu Sans", fontsize=14, arrowsize=0.8];
+
+  UI   [label=":ЭкранАнкеты"];
+  SVC  [label=":СервисАнкет"];
+  REPO [label=":РепозиторийАнкет"];
+  CIT  [label="гражданин : ИностранныйГражданин"];
+  PAT  [label="патент : Патент"];
+  DOG  [label="договор : Договор"];
+  RVP  [label="рвп : РВП"];
+
+  { rank=same; REPO; CIT; }
+  { rank=same; PAT; DOG; RVP; }
+
+  UI -> SVC   [label="1"];
+  SVC -> REPO [label="2, 8"];
+  SVC -> CIT  [label="4"];
+  CIT -> PAT  [label="5"];
+  CIT -> DOG  [label="6"];
+  CIT -> RVP  [label="7"];
+}

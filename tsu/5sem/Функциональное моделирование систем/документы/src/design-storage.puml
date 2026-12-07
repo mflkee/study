@@ -1,0 +1,51 @@
+@startuml design-storage
+' Лаб. 5, вид 2: хранилища и внешний календарь.
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F7FBFF
+  BorderColor #4A6FA5
+}
+skinparam ArrowColor #333333
+
+package "Хранилища" {
+  class РепозиторийАнкет <<repository>> {
+    + найтиГражданина() : ИностранныйГражданин
+    + сохранить(гражданин)
+  }
+  class РепозиторийПравил <<repository>> {
+    + правилаДля(гражданин) : Правило[]
+  }
+  class РепозиторийПунктов <<repository>> {
+    + сохранить(пункты)
+    + пунктыГражданина() : ПунктКарты[]
+  }
+}
+
+РепозиторийАнкет -[hidden]down-> РепозиторийПравил
+РепозиторийПравил -[hidden]down-> РепозиторийПунктов
+
+package "Внешние" {
+  interface Календарь <<interface>> {
+    + добавитьРабочиеДни(дата, дни) : Дата
+  }
+}
+
+
+note bottom of РепозиторийПунктов
+  РепозиторийАнкет хранит агрегат
+  «ИностранныйГражданин».
+  РепозиторийПравил — каталог «Правило».
+  РепозиторийПунктов — снимки «ПунктКарты».
+end note
+
+note bottom of Календарь
+  Интерфейс: в контейнере
+  подставляется производственный
+  календарь или тестовый.
+  Используется КалькуляторомСроков.
+end note
+@enduml

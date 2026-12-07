@@ -1,0 +1,38 @@
+@startuml design-ui-control
+' Лаб. 5, вид 1: граница и управление.
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F7FBFF
+  BorderColor #4A6FA5
+}
+skinparam ArrowColor #333333
+
+package "Граница" {
+  class ЭкранАнкеты <<boundary>> {
+    + сохранитьАнкету(данные) : Подтверждение
+  }
+  class ЭкранКарты <<boundary>> {
+    + показатьКарту(пункты) : Ответ
+  }
+}
+
+package "Управление" {
+  class СервисАнкет <<control>> {
+    + сохранитьАнкету(данные) : Подтверждение
+  }
+  class СервисКарты <<control>> {
+    + построитьКарту() : ПунктКарты[]
+  }
+  class КалькуляторСроков <<control>> {
+    + плановаяДата(правило, гражданин) : Дата
+  }
+}
+
+ЭкранАнкеты --> СервисАнкет
+ЭкранКарты --> СервисКарты
+СервисКарты --> КалькуляторСроков
+@enduml

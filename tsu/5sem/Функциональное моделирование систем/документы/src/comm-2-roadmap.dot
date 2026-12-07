@@ -1,0 +1,30 @@
+digraph comm_2_roadmap {
+  graph [rankdir=TB, nodesep=0.7, ranksep=0.95, pad=0.3, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#F7FBFF", color="#4A6FA5",
+        fontname="DejaVu Sans", fontsize=14, margin="0.18,0.08"];
+  edge [color="#333333", fontname="DejaVu Sans", fontsize=14, arrowsize=0.8];
+
+  UI          [label=":ЭкранКарты"];
+  SVC         [label=":СервисКарты"];
+  CIT         [label="гражданин : ИностранныйГражданин"];
+  REPO_CIT    [label=":РепозиторийАнкет"];
+  REPO_RULES  [label=":РепозиторийПравил"];
+  CALC        [label=":КалькуляторСроков"];
+  CAL         [label=":Календарь"];
+  RULE        [label="правило : Правило"];
+  REPO_POINTS [label=":РепозиторийПунктов"];
+  POINT       [label="пункт : ПунктКарты"];
+
+  UI -> SVC             [label="1"];
+  SVC -> REPO_CIT       [label="2"];
+  SVC -> REPO_RULES     [label="4"];
+  SVC -> CALC           [label="6"];
+  CALC -> CIT           [label="7"];
+  CALC -> CAL           [label="9"];
+  SVC -> REPO_POINTS    [label="13"];
+  SVC -> POINT          [label="12"];
+
+  REPO_CIT -> CIT       [style=dotted, arrowhead=none];
+  REPO_RULES -> RULE    [style=dotted, arrowhead=none];
+  REPO_POINTS -> POINT  [style=dotted, arrowhead=none];
+}
