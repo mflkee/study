@@ -1,0 +1,38 @@
+@startuml usecase-atm
+top to bottom direction
+skinparam shadowing false
+skinparam dpi 180
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F7FBFF
+  BorderColor #4A6FA5
+}
+actor "Специалист\nтехподдержки" as Support
+actor "Клиент" as Client
+actor "Банковская\nсистема" as Bank
+rectangle "Банкомат" {
+  usecase "Обслужить банкомат" as UC_Service
+  usecase "Пополнить кассету" as UC_Refill
+  usecase "Изъять кассету" as UC_Collect
+  usecase "Устранить\nнеисправность" as UC_Fix
+  usecase "Снять наличные" as UC_Withdraw
+  usecase "Авторизовать карту" as UC_Auth
+  usecase "Проверить PIN" as UC_CheckPin
+  usecase "Печать чека" as UC_Receipt
+  usecase "Проверить баланс" as UC_Balance
+}
+Support --> UC_Service
+Support --> UC_Fix
+Client --> UC_Withdraw
+Client --> UC_Balance
+Bank --> UC_Auth
+Bank --> UC_CheckPin
+UC_Withdraw ..> UC_Auth : <<include>>
+UC_Withdraw ..> UC_CheckPin : <<include>>
+UC_Receipt ..> UC_Withdraw : <<extend>>
+UC_Service ..> UC_Refill : <<include>>
+UC_Service ..> UC_Collect : <<include>>
+UC_Fix ..> UC_Service : <<extend>>
+@enduml

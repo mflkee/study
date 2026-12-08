@@ -1,0 +1,50 @@
+@startuml sequence-withdrawal
+' ССПО, практика 2: диаграмма последовательности снятия наличных.
+skinparam shadowing false
+skinparam dpi 180
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 230
+hide footbox
+
+actor "Клиент" as Client
+participant "Банкомат" as ATM
+participant "Банковская\nсистема" as Bank
+
+Client -> ATM : вставить карту
+ATM -> Bank : авторизовать карту
+Bank --> ATM : карта действительна
+ATM -> Client : запросить PIN-код
+Client -> ATM : ввести PIN-код
+ATM -> Bank : проверить PIN-код
+
+alt PIN верный
+  Bank --> ATM : PIN верный
+  ATM -> Client : предложить операции
+  Client -> ATM : выбрать «Снятие наличных»
+  ATM -> Client : запросить сумму
+  Client -> ATM : ввести сумму
+  ATM -> Bank : проверить баланс и лимит
+
+  alt средств достаточно
+    Bank --> ATM : операция разрешена
+    ATM -> Bank : списать сумму
+    Bank --> ATM : списание выполнено
+    ATM -> Client : выдать наличные
+    Client -> ATM : забрать наличные
+    ATM -> Client : вернуть карту
+  else средств недостаточно
+    Bank --> ATM : отказ: недостаточно средств
+    ATM -> Client : сообщить о нехватке средств
+    ATM -> Client : вернуть карту
+  end
+
+else PIN неверный
+  Bank --> ATM : PIN неверный
+  ATM -> Client : сообщить об ошибке PIN
+  ATM -> Client : вернуть карту
+end
+
+Client -> ATM : забрать карту
+@enduml
