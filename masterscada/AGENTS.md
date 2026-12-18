@@ -14,11 +14,11 @@ Arch Linux + Wayland/niri. Здесь живут: установочные ар�
 | Item | Значение |
 |---|---|
 | Продукт | **MasterSCADA 4D DT 2.0** (кроссплатформенная среда разработки), версия в курсе — **2.0.4** |
-| Дистрибутив | пакет `.deb`: `MasterSCADA4D_2.0.4_Install.deb` (~679 МБ) |
-| Куда ставится | **`/opt/MasterSCADA 4D 2.0/`** (установка ~2 ГБ) |
+| Дистрибутив | пакет `.deb`: `MS4D_DT_2.0_astralin-x64_2.0.4.<build>.deb` (~830 МБ) |
+| Куда ставится | **`/opt/MasterSCADA 4D DT 2.0/`** (в 2.0.3 было `/opt/MasterSCADA 4D 2.0/`; установка ~2 ГБ) |
 | Ярлык | `/usr/share/applications/MasterSCADA4D_2.0.desktop` → меню «Разработка» |
 | Скрипт запуска курса | [`scripts/run-masterscada.sh`](scripts/run-masterscada.sh) |
-| Данные приложения | `~/.config/MasterSCADA 4D 2.0/` (Electron user-data: кэш, cookies, DevTools) |
+| Данные приложения | `~/.config/MasterSCADA 4D DT 2.0/` (Electron user-data: кэш, cookies, DevTools; настройки IDE — `~/.config/MPSSoft/MasterSCADA4D_DT_2.0/`) |
 | Проекты | хранятся в **PostgreSQL** (не в файлах! — см. §5) |
 
 Источник `.deb` (у пользователя): `~/Downloads/`, `~/projects/SIKN1520SCADA/`, сетевая «Папка группы/АСУ ТП/Дистрибутивы/`.

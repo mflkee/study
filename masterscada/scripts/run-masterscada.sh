@@ -24,13 +24,16 @@
 #                   (старый .NET-сервер держит порт 44000): pkill -f '^/opt/MasterSCADA 4D' && sleep 3
 set -euo pipefail
 
-# Каталог установки: RC-сборка или DT-пакет (можно задать явно через MASTERSCADA_DIR).
+# Каталог установки: релиз 2.0.4+ (DT) → legacy 2.0.3 → RC (можно задать явно через MASTERSCADA_DIR).
+# Порядок важен: релиз теперь называется "/opt/MasterSCADA 4D DT 2.0", а не "...4D 2.0".
 if [[ -n "${MASTERSCADA_DIR:-}" ]]; then
   APP_DIR="$MASTERSCADA_DIR"
-elif [[ -x "/opt/MasterSCADA 4D RC/MasterSCADA4D_2.0_RC" ]]; then
-  APP_DIR="/opt/MasterSCADA 4D RC"
+elif [[ -x "/opt/MasterSCADA 4D DT 2.0/MasterSCADA4D_2.0" ]]; then
+  APP_DIR="/opt/MasterSCADA 4D DT 2.0"
 elif [[ -x "/opt/MasterSCADA 4D 2.0/MasterSCADA4D_2.0" ]]; then
   APP_DIR="/opt/MasterSCADA 4D 2.0"
+elif [[ -x "/opt/MasterSCADA 4D RC/MasterSCADA4D_2.0_RC" ]]; then
+  APP_DIR="/opt/MasterSCADA 4D RC"
 else
   cat >&2 <<'MSG'
 Не найден бинарь среды разработки MasterSCADA 4D.

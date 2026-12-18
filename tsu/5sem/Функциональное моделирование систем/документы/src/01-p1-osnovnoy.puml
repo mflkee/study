@@ -1,4 +1,5 @@
 @startuml
+scale 5
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
 skinparam defaultFontSize 16
@@ -7,6 +8,6 @@ skinparam maxMessageSize 260
 hide footbox
 actor "Иностранный гражданин" as IG
 participant "Система" as SYS
-IG -> SYS : сохранитьАнкету(серия, номер,\nдата выдачи, регион, профессия,\nвид договора, дата заключения)
+IG -> SYS : сохранитьАнкету(серия, номер,\nдата выдачи, регион, профессия,\nвид договора, дата заключения,\nномер РВП, дата выдачи РВП,\nдата регистрации)
 SYS --> IG : анкета принята, данные сохранены
 @enduml

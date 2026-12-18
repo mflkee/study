@@ -11,7 +11,7 @@
 
 `mplc` (MasterPLC RT) при старте пишет рядом с собой `pid` и `mplc_core.conf`, а `nginx` —
 логи. При установке `.deb` в `/opt/...` каталог root-owned → `EACCES` → падение.
-Ставили `sudo chown -R "$USER" "/opt/MasterSCADA 4D 2.0"`.
+Ставили `sudo chown -R "$USER" "/opt/MasterSCADA 4D DT 2.0"`.
 
 Симптом в strace: `openat(..., "pid", O_WRONLY|O_CREAT) = -1 EACCES`.
 
@@ -43,7 +43,7 @@ exec "$DIR/mplc.real" "$@"
 В DT-сборке его запускаем сами (скрипт [`scripts/start-rt-ipc.sh`](../../scripts/start-rt-ipc.sh)):
 
 ```sh
-cd "/opt/MasterSCADA 4D 2.0/resources/MasterSCADA4D_Server/ipc_server"
+cd "/opt/MasterSCADA 4D DT 2.0/resources/MasterSCADA4D_Server/ipc_server"
 ./MasterSCADA.Controllers.IPCServer MasterSCADA.Controllers.IPCServer &
 ```
 
@@ -78,9 +78,9 @@ scripts/start-rt-ipc.sh             # 2. IPC-сервер (сокет)
 Чинится заменой порта в upstream и `-s reload` nginx:
 
 ```sh
-PREF=~/.config/MPSSoft/MasterSCADA4D_DT_2.0_RC/ProjectsServiceData/<Проект>_<guid>/Debug/web_imit
+PREF=~/.config/MPSSoft/MasterSCADA4D_DT_2.0/ProjectsServiceData/<Проект>_<guid>/Debug/web_imit
 sed -i 's/127\.0\.0\.1:30750/127.0.0.1:31100/' "$PREF/conf/nginx-mplc-imit.conf"
-"/opt/MasterSCADA 4D 2.0/resources/MasterSCADA4D_Server/Config/MasterPLC/linux/nginx/sbin/nginx_imit" \
+"/opt/MasterSCADA 4D DT 2.0/resources/MasterSCADA4D_Server/Config/MasterPLC/linux/nginx/sbin/nginx_imit" \
   -p "$PREF/" -c conf/nginx-mplc-imit.conf -s reload
 curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8045/Methods/GetState   # → 200
 ```

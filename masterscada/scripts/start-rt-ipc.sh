@@ -10,7 +10,16 @@
 # нажатия «Исполнение → Подключиться в режиме эмуляции».
 set -euo pipefail
 
-APP_DIR="${MASTERSCADA_DIR:-/opt/MasterSCADA 4D 2.0}"
+APP_DIR="${MASTERSCADA_DIR:-}"
+if [[ -z "$APP_DIR" ]]; then
+  for d in "/opt/MasterSCADA 4D DT 2.0" "/opt/MasterSCADA 4D 2.0"; do
+    if [[ -x "$d/resources/MasterSCADA4D_Server/ipc_server/MasterSCADA.Controllers.IPCServer" ]]; then
+      APP_DIR="$d"
+      break
+    fi
+  done
+fi
+APP_DIR="${APP_DIR:-/opt/MasterSCADA 4D DT 2.0}"
 IPC_DIR="$APP_DIR/resources/MasterSCADA4D_Server/ipc_server"
 PIPE_NAME="MasterSCADA.Controllers.IPCServer"
 SOCK="/tmp/CoreFxPipe_$PIPE_NAME"

@@ -1,4 +1,5 @@
 @startuml
+scale 5
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
 skinparam defaultFontSize 16

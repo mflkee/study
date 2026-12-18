@@ -44,6 +44,7 @@ th { background: #efefef; font-weight: 600; }
 hr { border: none; border-top: 1px solid #dcdcdc; margin: 5mm 0; }
 .meta { color: #555; font-size: 9.5pt; margin: 0 0 6mm 0; padding-bottom: 2.5mm;
         border-bottom: 2px solid #333; }
+img { max-width: 100%; height: auto; display: block; margin: 2mm auto; }
 blockquote { margin: 0 0 3mm 0; padding: 1mm 0 1mm 4mm; border-left: 3px solid #bbb;
              color: #444; }
 """

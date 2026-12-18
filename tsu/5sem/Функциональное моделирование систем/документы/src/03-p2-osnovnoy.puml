@@ -1,4 +1,5 @@
 @startuml
+scale 5
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
 skinparam defaultFontSize 16
@@ -8,5 +9,5 @@ hide footbox
 actor "Иностранный гражданин" as IG
 participant "Система" as SYS
 IG -> SYS : запроситьДорожнуюКарту()
-SYS --> IG : ПунктКарты[]: массив пунктов\n(название, срок, статус,\nостаток дней, текст)
+SYS --> IG : ПунктКарты[]: массив до 3 пунктов\n(«Трудоустройство», «Уведомление МВД»,\n«Регистрация по РВП»)\nназвание, срок, статус,\nостаток дней, текст
 @enduml

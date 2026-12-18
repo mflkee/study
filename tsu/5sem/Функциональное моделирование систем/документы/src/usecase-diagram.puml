@@ -1,4 +1,5 @@
 @startuml usecase-diagram
+scale 5
 ' Лаб. 1: диаграмма прецедентов. Один актор, два прецедента.
 ' Границу системы не рисуем: прецедентов вне системы нет.
 skinparam defaultFontName "DejaVu Sans"

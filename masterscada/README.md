@@ -25,7 +25,7 @@
 # 1. поднять СУБД для проектов (учебный стенд; либо системный PostgreSQL — см. урок 03)
 cd course/00-orientation/infra && docker compose up -d --build && cd -
 
-# 2. запустить среду разработки (нужен установленный /opt/MasterSCADA 4D 2.0)
+# 2. запустить среду разработки (нужен установленный /opt/MasterSCADA 4D DT 2.0)
 scripts/run-masterscada.sh
 
 # 3. читать курс
@@ -34,7 +34,7 @@ $EDITOR course/README.md
 
 ## Ключевое о стенде (кратко)
 
-- **Продукт:** MasterSCADA 4D DT 2.0, пакет `MasterSCADA4D_2.0.4_Install.deb`, ставится в `/opt/MasterSCADA 4D 2.0`.
+- **Продукт:** MasterSCADA 4D DT 2.0, пакет `.deb` (2.0.4+ ставится в `/opt/MasterSCADA 4D DT 2.0`, в 2.0.3 было `/opt/MasterSCADA 4D 2.0`).
 - **Стек:** Electron 28.3.3 (Chromium 120) UI + self-contained **.NET 8** сервер + C++/Boost плагины; **проекты хранятся в PostgreSQL**.
 - **СУБД для проектов:** учебный стенд `localhost:15444` (`course/course/course`, том `pgdata`) или системный PostgreSQL на 5432.
 - **Официально** DT 2.0 поддерживает Windows 10+ и Astra Linux SE 1.7/1.8; RT — шире (Debian, ALT, РЕД ОС).

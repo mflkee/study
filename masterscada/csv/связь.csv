@@ -1,0 +1,2 @@
+﻿Property~Id~Id;Property~Имя~DisplayName;Property~Полное;имя~FullName;Property~Тип;элемента~ItemType;Link~DO1~MasterSCADA.ReadValue|True
+39116;Объект;Управляющий_выход;Объекты.Объект;1;MasterSCADA.Object;DO 1
