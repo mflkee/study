@@ -1,0 +1,7 @@
+cause,action,delay_s,reset,note
+LSHH_101,stop P-101; close LV-101; alarm lamp,0,manual after normal,ПАЗ
+PSHH_101,stop P-101; close LV-101; alarm lamp,0,manual after normal,ПАЗ
+HS_101_ESD,stop P-101; close LV-101; ESD out,0,manual,ПАЗ
+P101_FAULT,stop P-101; alarm lamp,1,manual,АСУ ТП
+LT_101_PV > HH,alarm only,2,auto,АСУ ТП
+PT_101_PV > HH,alarm only,2,auto,АСУ ТП

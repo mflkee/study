@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1200" viewBox="0 0 1700 1200">
+<rect width="1700" height="1200" fill="#ffffff"/>
+<text x="850" y="55" font-family="DejaVu Sans" font-size="32" text-anchor="middle" font-weight="bold" fill="#000">Путь сигнала: кнопка → ПЛК → пускатель → мотор</text>
+<text x="70" y="110" font-family="DejaVu Sans" font-size="24" text-anchor="start" font-weight="bold" fill="#000">1. Почему от одной линии 24 В «выходят» две ветви</text>
+<line x1="140" y1="150" x2="140" y2="330" stroke="#000" stroke-width="5"/>
+<text x="120" y="142" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="bold" fill="#000">L+ 24 В</text>
+<line x1="140" y1="190" x2="300" y2="190" stroke="#000" stroke-width="3"/>
+<rect x="300" y="170" width="170" height="40" rx="10" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="385" y="198" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">SB1 «Пуск»</text>
+<line x1="470" y1="190" x2="620" y2="190" stroke="#000" stroke-width="3"/>
+<rect x="620" y="170" width="200" height="40" rx="10" fill="#eef4ff" stroke="#000" stroke-width="3"/>
+<text x="720" y="198" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">вход %I0.0</text>
+<line x1="140" y1="290" x2="300" y2="290" stroke="#000" stroke-width="3"/>
+<rect x="300" y="270" width="170" height="40" rx="10" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="385" y="298" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">SB2 «Стоп»</text>
+<line x1="470" y1="290" x2="620" y2="290" stroke="#000" stroke-width="3"/>
+<rect x="620" y="270" width="200" height="40" rx="10" fill="#eef4ff" stroke="#000" stroke-width="3"/>
+<text x="720" y="298" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">вход %I0.1</text>
+<text x="860" y="200" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="normal" fill="#444">← это две отдельные цепи:</text>
+<text x="860" y="230" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="normal" fill="#444">у каждой своя кнопка и свой вход.</text>
+<text x="860" y="260" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="normal" fill="#444">Шина 24 В — как удлинитель:</text>
+<text x="860" y="290" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="normal" fill="#444">к ней можно подключить сколько угодно ветвей.</text>
+<text x="70" y="380" font-family="DejaVu Sans" font-size="24" text-anchor="start" font-weight="bold" fill="#000">2. Цепь управления (24 В): от кнопки до катушки пускателя</text>
+<rect x="70" y="405" width="180" height="90" rx="10" fill="#f7f7f7" stroke="#000" stroke-width="3"/>
+<text x="160" y="457.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">БП 24 В</text>
+<rect x="300" y="405" width="180" height="90" rx="10" fill="#f7f7f7" stroke="#000" stroke-width="3"/>
+<text x="390" y="446.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">SB1</text>
+<text x="390" y="468.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">«Пуск»</text>
+<rect x="530" y="405" width="180" height="90" rx="10" fill="#f7f7f7" stroke="#000" stroke-width="3"/>
+<text x="620" y="446.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">вход</text>
+<text x="620" y="468.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">%I0.0</text>
+<rect x="760" y="405" width="270" height="90" rx="10" fill="#f7f7f7" stroke="#000" stroke-width="3"/>
+<text x="895" y="446.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">ПЛК:</text>
+<text x="895" y="468.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">программа</text>
+<rect x="1080" y="405" width="230" height="90" rx="10" fill="#f7f7f7" stroke="#000" stroke-width="3"/>
+<text x="1195" y="446.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">выход</text>
+<text x="1195" y="468.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">%Q0.0</text>
+<rect x="1360" y="405" width="240" height="90" rx="10" fill="#f7f7f7" stroke="#000" stroke-width="3"/>
+<text x="1480" y="446.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">катушка</text>
+<text x="1480" y="468.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">KM1</text>
+<line x1="255" y1="450" x2="285" y2="450" stroke="#000" stroke-width="3"/>
+<polygon points="285,443 295,450 285,457" fill="#000"/>
+<line x1="485" y1="450" x2="515" y2="450" stroke="#000" stroke-width="3"/>
+<polygon points="515,443 525,450 515,457" fill="#000"/>
+<line x1="715" y1="450" x2="745" y2="450" stroke="#000" stroke-width="3"/>
+<polygon points="745,443 755,450 745,457" fill="#000"/>
+<line x1="1035" y1="450" x2="1065" y2="450" stroke="#000" stroke-width="3"/>
+<polygon points="1065,443 1075,450 1065,457" fill="#000"/>
+<line x1="1315" y1="450" x2="1345" y2="450" stroke="#000" stroke-width="3"/>
+<polygon points="1345,443 1355,450 1345,457" fill="#000"/>
+<text x="70" y="540" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#333">ПЛК читает два входа, выполняет программу (Start ИЛИ Motor) И Stop и выставляет выход %Q0.0.</text>
+<text x="70" y="568" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#333">Выход %Q0.0 — это не мотор, а катушка пускателя: она слаботочная (24 В).</text>
+<text x="70" y="630" font-family="DejaVu Sans" font-size="24" text-anchor="start" font-weight="bold" fill="#000">3. Силовая цепь (380 В): мотор включает пускатель, а не ПЛК</text>
+<rect x="70" y="660" width="250" height="100" rx="10" fill="#fff5f5" stroke="#000" stroke-width="3"/>
+<text x="195" y="706.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">L1 L2 L3</text>
+<text x="195" y="728.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">3~ 380 В</text>
+<rect x="360" y="660" width="160" height="100" rx="10" fill="#fff5f5" stroke="#000" stroke-width="3"/>
+<text x="440" y="706.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">QF1</text>
+<text x="440" y="728.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">автомат</text>
+<rect x="560" y="660" width="200" height="100" rx="10" fill="#fff5f5" stroke="#000" stroke-width="3"/>
+<text x="660" y="706.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">KM1</text>
+<text x="660" y="728.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">силовые контакты</text>
+<rect x="800" y="660" width="200" height="100" rx="10" fill="#fff5f5" stroke="#000" stroke-width="3"/>
+<text x="900" y="706.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">KK1</text>
+<text x="900" y="728.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">тепловое реле</text>
+<rect x="1040" y="660" width="200" height="100" rx="10" fill="#fff5f5" stroke="#000" stroke-width="3"/>
+<text x="1140" y="706.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">M1</text>
+<text x="1140" y="728.0" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">мотор</text>
+<line x1="325" y1="710" x2="345" y2="710" stroke="#000" stroke-width="3"/>
+<polygon points="345,703 355,710 345,717" fill="#000"/>
+<line x1="525" y1="710" x2="545" y2="710" stroke="#000" stroke-width="3"/>
+<polygon points="545,703 555,710 545,717" fill="#000"/>
+<line x1="765" y1="710" x2="785" y2="710" stroke="#000" stroke-width="3"/>
+<polygon points="785,703 795,710 785,717" fill="#000"/>
+<line x1="1005" y1="710" x2="1025" y2="710" stroke="#000" stroke-width="3"/>
+<polygon points="1025,703 1035,710 1025,717" fill="#000"/>
+<line x1="1480" y1="495" x2="1480" y2="600" stroke="#000" stroke-width="3" stroke-dasharray="10,8"/>
+<line x1="1480" y1="600" x2="660" y2="600" stroke="#000" stroke-width="3" stroke-dasharray="10,8"/>
+<line x1="660" y1="600" x2="660" y2="660" stroke="#000" stroke-width="3" stroke-dasharray="10,8"/>
+<text x="1070" y="590" font-family="DejaVu Sans" font-size="16" text-anchor="middle" font-weight="normal" fill="#555">катушка KM1 втянулась → её контакты замкнулись</text>
+<text x="70" y="830" font-family="DejaVu Sans" font-size="24" text-anchor="start" font-weight="bold" fill="#000">4. Кто есть кто</text>
+<text x="75" y="865" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="bold" fill="#000">QF1</text>
+<text x="175" y="865" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#000">автоматический выключатель: защита от короткого замыкания и перегрузки. Отключает всю силовую цепь.</text>
+<text x="75" y="903" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="bold" fill="#000">KM1</text>
+<text x="175" y="903" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#000">контактор (пускатель): маленькая катушка на 24 В + силовые контакты на 380 В. Катушка и контакты — один аппарат.</text>
+<text x="75" y="941" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="bold" fill="#000">KK1</text>
+<text x="175" y="941" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#000">тепловое реле: защита двигателя от перегрева по току. Сработало — разорвало цепь.</text>
+<text x="75" y="979" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="bold" fill="#000">SB1</text>
+<text x="175" y="979" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#000">кнопка «Пуск», контакт замыкающий (NO): нажал — 24 В пошло на вход.</text>
+<text x="75" y="1017" font-family="DejaVu Sans" font-size="18" text-anchor="start" font-weight="bold" fill="#000">SB2</text>
+<text x="175" y="1017" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#000">кнопка «Стоп», контакт размыкающий (NC): в покое 24 В есть, нажал — пропало.</text>
+<text x="70" y="1080" font-family="DejaVu Sans" font-size="24" text-anchor="start" font-weight="bold" fill="#000">5. Почему «Стоп» — нормально замкнутая (NC)</text>
+<text x="75" y="1115" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#000">Провод цел, кнопка не нажата: на входе 1 → работаем.   Обрыв провода: на входе 0 → программа видит «Стоп» → мотор встаёт.</text>
+<text x="75" y="1145" font-family="DejaVu Sans" font-size="17" text-anchor="start" font-weight="normal" fill="#444">Так отказ ведёт в остановку. Если бы «Стоп» был NO, обрыв провода выглядел бы как «кнопку не жали» — и насос работал бы без защиты.</text>
+</svg>
