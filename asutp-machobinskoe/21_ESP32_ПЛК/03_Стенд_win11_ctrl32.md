@@ -106,6 +106,12 @@ Arduino IDE / монитор / espflash (`fuser /dev/ttyUSB0`).
 | Программа не запускается | runtime и проект должны быть совместимы; нажать Flash runtime, затем Download |
 | Нет связи Modbus RTU | A/B местами, 120 Ом терминаторы, скорость 19200 8N1, Unit ID 3, TX/RX TTL, общий GND |
 
+## 6.1. Язык интерфейса
+
+Русской локали в ctrl32 нет (есть en, sk, cs, pl, de, fr, es, it, hu, ro,
+tr, uk, zh). Работаем в английском интерфейсе: ключевые слова IEC 61131-3
+всё равно английские (FBD, Ladder, ST, VAR, TON, IF...THEN, REAL_TO_INT).
+
 ## 7. Альтернатива без Windows
 
 Если VM `win11` неудобна, остаётся путь основного курса: CODESYS Control Win
